@@ -1,0 +1,297 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'kaniaisnaeni723@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidJenjang(val) {
+      return val is string && (val == 'TKQ' || val == 'SDIT' || val == 'MDTU');
+    }
+
+    function isValidStatus(val) {
+      return val is string && (
+        val == 'Pendaftaran Baru' ||
+        val == 'Menunggu Verifikasi' ||
+        val == 'Perlu Perbaikan' ||
+        val == 'Diterima' ||
+        val == 'Ditolak'
+      );
+    }
+
+    function isValidRegistration(data) {
+      return data.keys().hasAll([
+        'registrationNumber', 'jenjang', 'namaLengkap', 'jenisKelamin',
+        'tempatLahir', 'tanggalLahir', 'alamatCalon', 'asalSekolah',
+        'namaAyah', 'namaIbu', 'noWhatsapp', 'emailOrtu', 'alamatOrtu',
+        'status', 'catatanAdmin', 'hasKk', 'hasAkta', 'hasKtp', 'hasFoto',
+        'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'registrationNumber', 'jenjang', 'namaLengkap', 'jenisKelamin',
+        'tempatLahir', 'tanggalLahir', 'alamatCalon', 'asalSekolah',
+        'namaAyah', 'namaIbu', 'noWhatsapp', 'emailOrtu', 'alamatOrtu',
+        'status', 'catatanAdmin', 'hasKk', 'hasAkta', 'hasKtp', 'hasFoto',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.registrationNumber is string && data.registrationNumber.size() >= 10 && data.registrationNumber.size() <= 32 &&
+      data.registrationNumber.matches('^PPDB-2027-[A-Z0-9]+$') &&
+      isValidJenjang(data.jenjang) &&
+      data.namaLengkap is string && data.namaLengkap.size() >= 2 && data.namaLengkap.size() <= 120 &&
+      data.jenisKelamin is string && (data.jenisKelamin == 'Laki-laki' || data.jenisKelamin == 'Perempuan') &&
+      data.tempatLahir is string && data.tempatLahir.size() >= 2 && data.tempatLahir.size() <= 80 &&
+      data.tanggalLahir is string && data.tanggalLahir.size() >= 8 && data.tanggalLahir.size() <= 20 &&
+      data.alamatCalon is string && data.alamatCalon.size() >= 5 && data.alamatCalon.size() <= 300 &&
+      data.asalSekolah is string && data.asalSekolah.size() <= 120 &&
+      data.namaAyah is string && data.namaAyah.size() >= 2 && data.namaAyah.size() <= 120 &&
+      data.namaIbu is string && data.namaIbu.size() >= 2 && data.namaIbu.size() <= 120 &&
+      data.noWhatsapp is string && data.noWhatsapp.size() >= 8 && data.noWhatsapp.size() <= 25 &&
+      data.emailOrtu is string && data.emailOrtu.size() <= 120 &&
+      data.alamatOrtu is string && data.alamatOrtu.size() >= 5 && data.alamatOrtu.size() <= 300 &&
+      isValidStatus(data.status) &&
+      data.catatanAdmin is string && data.catatanAdmin.size() <= 500 &&
+      data.hasKk is bool &&
+      data.hasAkta is bool &&
+      data.hasKtp is bool &&
+      data.hasFoto is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidRegistrationDocument(data, registrationId, docType) {
+      return data.keys().hasAll([
+        'docType', 'registrationId', 'fileName', 'mimeType', 'fileSize', 'dataUrl', 'uploadedAt'
+      ]) && data.keys().hasOnly([
+        'docType', 'registrationId', 'fileName', 'mimeType', 'fileSize', 'dataUrl', 'uploadedAt'
+      ]) &&
+      data.docType is string && data.docType == docType &&
+      (docType == 'kk' || docType == 'akta' || docType == 'ktp' || docType == 'foto') &&
+      data.registrationId is string && data.registrationId == registrationId &&
+      data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 180 &&
+      data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 80 &&
+      data.fileSize is number && data.fileSize > 0 && data.fileSize <= 900000 &&
+      data.dataUrl is string && data.dataUrl.size() >= 20 && data.dataUrl.size() <= 850000 &&
+      data.uploadedAt is timestamp;
+    }
+
+    function isValidRegistrationStatus(data, registrationNumber) {
+      return data.keys().hasAll([
+        'registrationNumber', 'registrationId', 'maskedName', 'jenjang',
+        'status', 'catatanAdmin', 'createdAt', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'registrationNumber', 'registrationId', 'maskedName', 'jenjang',
+        'status', 'catatanAdmin', 'createdAt', 'updatedAt'
+      ]) &&
+      data.registrationNumber is string && data.registrationNumber == registrationNumber &&
+      data.registrationNumber.size() >= 10 && data.registrationNumber.size() <= 32 &&
+      data.registrationId is string && isValidId(data.registrationId) &&
+      data.maskedName is string && data.maskedName.size() >= 2 && data.maskedName.size() <= 120 &&
+      isValidJenjang(data.jenjang) &&
+      isValidStatus(data.status) &&
+      data.catatanAdmin is string && data.catatanAdmin.size() <= 500 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+        'institutionName', 'foundationName', 'academicYear', 'heroTitle',
+        'whatsappNumber', 'address', 'mapsUrl', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'institutionName', 'foundationName', 'academicYear', 'logoDataUrl',
+        'bannerImageUrl', 'heroTitle', 'heroSubtitle', 'profileHistory',
+        'profileFoundation', 'profileIdentity', 'profileGoals', 'profileCulture',
+        'vision', 'missionsJson', 'valuesJson', 'jenjangJson', 'advantagesJson',
+        'requirementsJson', 'whatsappNumber', 'email', 'address', 'mapsUrl',
+        'mapLat', 'mapLng', 'instagramUrl', 'facebookUrl', 'youtubeUrl', 'updatedAt'
+      ]) &&
+      data.institutionName is string && data.institutionName.size() >= 2 && data.institutionName.size() <= 120 &&
+      data.foundationName is string && data.foundationName.size() >= 2 && data.foundationName.size() <= 120 &&
+      data.academicYear is string && data.academicYear.size() >= 4 && data.academicYear.size() <= 30 &&
+      (!('logoDataUrl' in data) || (data.logoDataUrl is string && data.logoDataUrl.size() <= 450000)) &&
+      (!('bannerImageUrl' in data) || (data.bannerImageUrl is string && data.bannerImageUrl.size() <= 850000)) &&
+      data.heroTitle is string && data.heroTitle.size() >= 5 && data.heroTitle.size() <= 200 &&
+      (!('heroSubtitle' in data) || (data.heroSubtitle is string && data.heroSubtitle.size() <= 600)) &&
+      (!('profileHistory' in data) || (data.profileHistory is string && data.profileHistory.size() <= 3000)) &&
+      (!('profileFoundation' in data) || (data.profileFoundation is string && data.profileFoundation.size() <= 3000)) &&
+      (!('profileIdentity' in data) || (data.profileIdentity is string && data.profileIdentity.size() <= 2000)) &&
+      (!('profileGoals' in data) || (data.profileGoals is string && data.profileGoals.size() <= 2000)) &&
+      (!('profileCulture' in data) || (data.profileCulture is string && data.profileCulture.size() <= 2000)) &&
+      (!('vision' in data) || (data.vision is string && data.vision.size() <= 1000)) &&
+      (!('missionsJson' in data) || (data.missionsJson is string && data.missionsJson.size() <= 4000)) &&
+      (!('valuesJson' in data) || (data.valuesJson is string && data.valuesJson.size() <= 4000)) &&
+      (!('jenjangJson' in data) || (data.jenjangJson is string && data.jenjangJson.size() <= 12000)) &&
+      (!('advantagesJson' in data) || (data.advantagesJson is string && data.advantagesJson.size() <= 8000)) &&
+      (!('requirementsJson' in data) || (data.requirementsJson is string && data.requirementsJson.size() <= 8000)) &&
+      data.whatsappNumber is string && data.whatsappNumber.size() >= 8 && data.whatsappNumber.size() <= 25 &&
+      (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+      data.address is string && data.address.size() >= 5 && data.address.size() <= 400 &&
+      data.mapsUrl is string && data.mapsUrl.size() <= 300 &&
+      (!('mapLat' in data) || data.mapLat is number) &&
+      (!('mapLng' in data) || data.mapLng is number) &&
+      (!('instagramUrl' in data) || (data.instagramUrl is string && data.instagramUrl.size() <= 250)) &&
+      (!('facebookUrl' in data) || (data.facebookUrl is string && data.facebookUrl.size() <= 250)) &&
+      (!('youtubeUrl' in data) || (data.youtubeUrl is string && data.youtubeUrl.size() <= 250)) &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryCategory(cat) {
+      return cat is string && (
+        cat == 'Pembelajaran' ||
+        cat == 'Mengaji' ||
+        cat == 'Keagamaan' ||
+        cat == 'Ekstrakurikuler' ||
+        cat == 'Kegiatan Santri' ||
+        cat == 'Wisuda & Apresiasi' ||
+        cat == 'Fasilitas'
+      );
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'description', 'imageUrl', 'orderIndex', 'createdAt'
+      ]) && data.keys().hasOnly([
+        'title', 'category', 'description', 'imageUrl', 'orderIndex', 'createdAt'
+      ]) &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+      isValidGalleryCategory(data.category) &&
+      data.description is string && data.description.size() <= 400 &&
+      data.imageUrl is string && data.imageUrl.size() >= 5 && data.imageUrl.size() <= 850000 &&
+      data.orderIndex is number &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+      data.keys().hasOnly(['email', 'name', 'role', 'createdAt']) &&
+      data.email is string && data.email.size() >= 5 && data.email.size() <= 120 &&
+      (!('name' in data) || (data.name is string && data.name.size() <= 120)) &&
+      data.role is string && data.role == 'admin' &&
+      data.createdAt is timestamp;
+    }
+
+    // 1. Registrations (PII isolated to admin read/list/update/delete; public atomic create)
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(registrationId) &&
+        isValidRegistration(incoming()) &&
+        incoming().status == 'Pendaftaran Baru' &&
+        incoming().catatanAdmin == '' &&
+        incoming().hasKk == true &&
+        incoming().hasAkta == true &&
+        incoming().hasKtp == true &&
+        incoming().hasFoto == true &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/registration_status/$(incoming().registrationNumber));
+      allow update: if isValidId(registrationId) &&
+        isAdmin() &&
+        isValidRegistration(incoming()) &&
+        incoming().registrationNumber == existing().registrationNumber &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'catatanAdmin', 'updatedAt']);
+      allow delete: if isValidId(registrationId) && isAdmin();
+
+      match /documents/{docType} {
+        allow get: if isValidId(registrationId) && isValidId(docType) && isAdmin();
+        allow list: if isValidId(registrationId) && isAdmin();
+        allow create: if isValidId(registrationId) &&
+          isValidId(docType) &&
+          isValidRegistrationDocument(incoming(), registrationId, docType) &&
+          incoming().uploadedAt == request.time &&
+          existsAfter(/databases/$(database)/documents/registrations/$(registrationId));
+        allow update: if false;
+        allow delete: if isValidId(registrationId) && isValidId(docType) && isAdmin();
+      }
+    }
+
+    // 2. Public Registration Status Lookup (No PII, get only, no list)
+    match /registration_status/{registrationNumber} {
+      allow get: if isValidId(registrationNumber);
+      allow list: if isAdmin();
+      allow create: if isValidId(registrationNumber) &&
+        isValidRegistrationStatus(incoming(), registrationNumber) &&
+        incoming().status == 'Pendaftaran Baru' &&
+        incoming().catatanAdmin == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/registrations/$(incoming().registrationId));
+      allow update: if isValidId(registrationNumber) &&
+        isAdmin() &&
+        isValidRegistrationStatus(incoming(), registrationNumber) &&
+        incoming().registrationNumber == existing().registrationNumber &&
+        incoming().registrationId == existing().registrationId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'catatanAdmin', 'updatedAt']);
+      allow delete: if isValidId(registrationNumber) && isAdmin();
+    }
+
+    // 3. CMS Site Settings
+    match /site_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create, update: if isValidId(settingId) &&
+        isAdmin() &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // 4. Gallery Items
+    match /gallery/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isValidId(itemId) &&
+        isAdmin() &&
+        isValidGalleryItem(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(itemId) &&
+        isAdmin() &&
+        isValidGalleryItem(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'description', 'imageUrl', 'orderIndex']);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // 5. Admins Registry
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) &&
+        isAdmin() &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == request.time;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}

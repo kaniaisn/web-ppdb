@@ -1,0 +1,330 @@
+{
+  "entities": {
+    "Registration": {
+      "title": "Registration",
+      "description": "Data lengkap pendaftaran calon peserta didik baru PPDB Rumah Qur'an Temi (berisi PII, hanya dapat diakses admin).",
+      "type": "object",
+      "properties": {
+        "registrationNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^PPDB-2027-[A-Z0-9]+$"
+        },
+        "jenjang": {
+          "type": "string",
+          "enum": ["TKQ", "SDIT", "MDTU"]
+        },
+        "namaLengkap": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "jenisKelamin": {
+          "type": "string",
+          "enum": ["Laki-laki", "Perempuan"]
+        },
+        "tempatLahir": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "tanggalLahir": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "alamatCalon": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "asalSekolah": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "namaAyah": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "namaIbu": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "noWhatsapp": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 25
+        },
+        "emailOrtu": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "alamatOrtu": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pendaftaran Baru",
+            "Menunggu Verifikasi",
+            "Perlu Perbaikan",
+            "Diterima",
+            "Ditolak"
+          ]
+        },
+        "catatanAdmin": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "hasKk": { "type": "boolean" },
+        "hasAkta": { "type": "boolean" },
+        "hasKtp": { "type": "boolean" },
+        "hasFoto": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "registrationNumber",
+        "jenjang",
+        "namaLengkap",
+        "jenisKelamin",
+        "tempatLahir",
+        "tanggalLahir",
+        "alamatCalon",
+        "asalSekolah",
+        "namaAyah",
+        "namaIbu",
+        "noWhatsapp",
+        "emailOrtu",
+        "alamatOrtu",
+        "status",
+        "catatanAdmin",
+        "hasKk",
+        "hasAkta",
+        "hasKtp",
+        "hasFoto",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RegistrationDocument": {
+      "title": "RegistrationDocument",
+      "description": "Dokumen unggahan persyaratan calon peserta didik (KK, Akta, KTP, Pas Foto).",
+      "type": "object",
+      "properties": {
+        "docType": {
+          "type": "string",
+          "enum": ["kk", "akta", "ktp", "foto"]
+        },
+        "registrationId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "fileSize": {
+          "type": "number"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 850000
+        },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "docType",
+        "registrationId",
+        "fileName",
+        "mimeType",
+        "fileSize",
+        "dataUrl",
+        "uploadedAt"
+      ]
+    },
+    "RegistrationStatus": {
+      "title": "RegistrationStatus",
+      "description": "Status publik pendaftaran berdasarkan nomor pendaftaran tanpa mengekspos PII.",
+      "type": "object",
+      "properties": {
+        "registrationNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^PPDB-2027-[A-Z0-9]+$"
+        },
+        "registrationId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "maskedName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "jenjang": {
+          "type": "string",
+          "enum": ["TKQ", "SDIT", "MDTU"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pendaftaran Baru",
+            "Menunggu Verifikasi",
+            "Perlu Perbaikan",
+            "Diterima",
+            "Ditolak"
+          ]
+        },
+        "catatanAdmin": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "registrationNumber",
+        "registrationId",
+        "maskedName",
+        "jenjang",
+        "status",
+        "catatanAdmin",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Pengaturan CMS website PPDB Rumah Qur'an Temi (logo, nama, banner, profil, visi misi, jenjang, keunggulan, persyaratan, kontak).",
+      "type": "object",
+      "properties": {
+        "institutionName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "foundationName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "logoDataUrl": { "type": "string", "maxLength": 450000 },
+        "bannerImageUrl": { "type": "string", "maxLength": 850000 },
+        "heroTitle": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "heroSubtitle": { "type": "string", "maxLength": 600 },
+        "profileHistory": { "type": "string", "maxLength": 3000 },
+        "profileFoundation": { "type": "string", "maxLength": 3000 },
+        "profileIdentity": { "type": "string", "maxLength": 2000 },
+        "profileGoals": { "type": "string", "maxLength": 2000 },
+        "profileCulture": { "type": "string", "maxLength": 2000 },
+        "vision": { "type": "string", "maxLength": 1000 },
+        "missionsJson": { "type": "string", "maxLength": 4000 },
+        "valuesJson": { "type": "string", "maxLength": 4000 },
+        "jenjangJson": { "type": "string", "maxLength": 12000 },
+        "advantagesJson": { "type": "string", "maxLength": 8000 },
+        "requirementsJson": { "type": "string", "maxLength": 8000 },
+        "whatsappNumber": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 400 },
+        "mapsUrl": { "type": "string", "maxLength": 300 },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "instagramUrl": { "type": "string", "maxLength": 250 },
+        "facebookUrl": { "type": "string", "maxLength": 250 },
+        "youtubeUrl": { "type": "string", "maxLength": 250 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "institutionName",
+        "foundationName",
+        "academicYear",
+        "heroTitle",
+        "whatsappNumber",
+        "address",
+        "mapsUrl",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Dokumentasi foto dan deskripsi kegiatan Rumah Qur'an Temi.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Pembelajaran",
+            "Mengaji",
+            "Keagamaan",
+            "Ekstrakurikuler",
+            "Kegiatan Santri",
+            "Wisuda & Apresiasi",
+            "Fasilitas"
+          ]
+        },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "minLength": 5, "maxLength": 850000 },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "description",
+        "imageUrl",
+        "orderIndex",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Daftar pengguna admin terotorisasi.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Pendaftaran PPDB dengan data pribadi calon santri dan orang tua."
+    },
+    "/registrations/{registrationId}/documents/{docType}": {
+      "schema": { "$ref": "#/entities/RegistrationDocument" },
+      "description": "Subkoleksi berkas dokumen pendaftaran (KK, Akta, KTP, Pas Foto)."
+    },
+    "/registration_status/{registrationNumber}": {
+      "schema": { "$ref": "#/entities/RegistrationStatus" },
+      "description": "Lookup status pendaftaran publik tanpa PII."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Konten CMS lembaga yang dapat diubah admin."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Galeri kegiatan dan fasilitas Rumah Qur'an Temi."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Daftar administrator terverifikasi."
+    }
+  }
+}
