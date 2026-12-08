@@ -261,10 +261,20 @@ export function mapDocToSiteSettings(data: Record<string, unknown> | undefined):
     requirements: parseJsonSafe(data.requirementsJson, DEFAULT_SITE_SETTINGS.requirements),
     whatsappNumber: String(data.whatsappNumber || DEFAULT_SITE_SETTINGS.whatsappNumber),
     email: String(data.email || DEFAULT_SITE_SETTINGS.email),
-    address: String(data.address || DEFAULT_SITE_SETTINGS.address),
+    address:
+      !data.address ||
+      String(data.address) === 'Sentolo, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta'
+        ? DEFAULT_SITE_SETTINGS.address
+        : String(data.address),
     mapsUrl: String(data.mapsUrl || DEFAULT_SITE_SETTINGS.mapsUrl),
-    mapLat: typeof data.mapLat === 'number' ? data.mapLat : DEFAULT_SITE_SETTINGS.mapLat,
-    mapLng: typeof data.mapLng === 'number' ? data.mapLng : DEFAULT_SITE_SETTINGS.mapLng,
+    mapLat:
+      typeof data.mapLat === 'number' && data.mapLat !== -7.8548
+        ? data.mapLat
+        : DEFAULT_SITE_SETTINGS.mapLat,
+    mapLng:
+      typeof data.mapLng === 'number' && data.mapLng !== 110.2198
+        ? data.mapLng
+        : DEFAULT_SITE_SETTINGS.mapLng,
     instagramUrl: String(data.instagramUrl ?? DEFAULT_SITE_SETTINGS.instagramUrl),
     facebookUrl: String(data.facebookUrl ?? DEFAULT_SITE_SETTINGS.facebookUrl),
     youtubeUrl: String(data.youtubeUrl ?? DEFAULT_SITE_SETTINGS.youtubeUrl),

@@ -104,7 +104,7 @@ export function HomePage({ settings, gallery, onNavigate }: HomePageProps) {
                     Tahun Ajaran {settings.academicYear}
                   </p>
                   <p className="text-sm sm:text-base font-medium text-white mt-1">
-                    {settings.institutionName} · {settings.foundationName}
+                    {settings.institutionName} · Kedokan Bunder, Indramayu
                   </p>
                 </div>
               </div>

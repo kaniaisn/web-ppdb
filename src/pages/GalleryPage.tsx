@@ -39,7 +39,7 @@ export function GalleryPage({ settings, gallery }: GalleryPageProps) {
             Galeri Kegiatan Pendidikan
           </h1>
           <p className="text-base text-slate-600 max-w-2xl leading-relaxed mb-8">
-            Potret kegiatan belajar Al-Qur’an, ibadah, ekstrakurikuler, wisuda tahfidz, serta fasilitas pendidikan di bawah naungan {settings.foundationName}.
+            Potret kegiatan belajar Al-Qur’an, ibadah, ekstrakurikuler, wisuda tahfidz, serta fasilitas pendidikan di {settings.institutionName}.
           </p>
 
           {/* Interactive Category Filter */}

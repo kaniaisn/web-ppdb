@@ -10,7 +10,7 @@ interface FlowRequirementsPageProps {
 const FLOW_STEPS = [
   {
     title: 'Membuka Website PPDB',
-    description: "Mengakses portal resmi PPDB Rumah Qur'an Temi (Yayasan Lebah Sentolo) melalui HP atau komputer.",
+    description: "Mengakses portal resmi PPDB Rumah Qur'an Temi melalui HP atau komputer.",
   },
   {
     title: 'Memilih Jenjang Pendidikan',

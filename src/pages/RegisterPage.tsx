@@ -461,7 +461,7 @@ export function RegisterPage({ settings, initialJenjang, onNavigate }: RegisterP
                   maxLength={80}
                   value={form.tempatLahir}
                   onChange={(e) => setForm({ ...form, tempatLahir: e.target.value })}
-                  placeholder="Contoh: Kulon Progo"
+                  placeholder="Contoh: Indramayu"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-teal-600"
                 />
               </div>

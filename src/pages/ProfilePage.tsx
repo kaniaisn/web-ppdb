@@ -23,7 +23,7 @@ export function ProfilePage({ settings, gallery, onNavigate }: ProfilePageProps)
             Mengenal Lebih Dekat {settings.institutionName}
           </h1>
           <p className="text-base text-slate-600 max-w-2xl leading-relaxed">
-            Lembaga pendidikan Islam terpadu di bawah naungan {settings.foundationName} yang berkomitmen mencetak generasi Qur'ani melalui jenjang TKQ, SDIT, dan MDTU.
+            Mengenal profil, sejarah, tujuan pendidikan, dan budaya belajar di {settings.institutionName}, Kedokan Bunder, Indramayu.
           </p>
         </div>
       </section>

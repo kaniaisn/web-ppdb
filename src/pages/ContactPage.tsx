@@ -38,7 +38,6 @@ function InstitutionLocationMarker({ settings }: { settings: SiteSettings }) {
         >
           <div className="p-1 text-slate-900">
             <div className="text-xs font-bold text-teal-800">{settings.institutionName}</div>
-            <div className="text-[11px] text-slate-600 mt-0.5">{settings.foundationName}</div>
             <div className="text-[11px] text-slate-700 mt-1">{settings.address}</div>
             <a
               href={settings.mapsUrl}
@@ -67,13 +66,13 @@ export function ContactPage({ settings }: ContactPageProps) {
       <section className="bg-slate-50/70 border-b border-slate-200/80 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-teal-700 tracking-wide mb-2">
-            Hubungi Kami · {settings.foundationName}
+            Hubungi Kami · {settings.institutionName}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
             Kontak & Lokasi {settings.institutionName}
           </h1>
           <p className="text-base text-slate-600 max-w-2xl leading-relaxed">
-            Panitia PPDB siap melayani konsultasi program TKQ, SDIT, dan MDTU serta jadwal kunjungan silaturahmi ke lokasi lembaga.
+            Panitia PPDB {settings.institutionName} siap melayani konsultasi program TKQ, SDIT, dan MDTU serta jadwal kunjungan silaturahmi ke sekolah di Kedokan Bunder, Indramayu.
           </p>
         </div>
       </section>
@@ -198,7 +197,7 @@ export function ContactPage({ settings }: ContactPageProps) {
                 <h3 className="text-sm font-bold text-slate-900">
                   Peta Lokasi {settings.institutionName}
                 </h3>
-                <p className="text-xs text-slate-500">Sentolo, Kulon Progo, Daerah Istimewa Yogyakarta</p>
+                <p className="text-xs text-slate-500">{settings.address}</p>
               </div>
               <a
                 href={settings.mapsUrl}
@@ -217,7 +216,7 @@ export function ContactPage({ settings }: ContactPageProps) {
                   <GoogleMap
                     mapId="DEMO_MAP_ID"
                     defaultCenter={{ lat: settings.mapLat, lng: settings.mapLng }}
-                    defaultZoom={15}
+                    defaultZoom={16}
                     gestureHandling="greedy"
                     internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
                     className="w-full h-full"
@@ -229,7 +228,7 @@ export function ContactPage({ settings }: ContactPageProps) {
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-teal-50 to-slate-100">
                   <MapPin className="w-10 h-10 text-teal-600 mb-3" />
                   <h4 className="text-base font-bold text-slate-900 mb-1">
-                    {settings.institutionName} — {settings.foundationName}
+                    {settings.institutionName}
                   </h4>
                   <p className="text-sm text-slate-600 max-w-md mb-5">{settings.address}</p>
                   <a

@@ -16,11 +16,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   bannerImageUrl: DEFAULT_IMAGES.hero,
   heroTitle: "Membangun Generasi Qur'ani, Cerdas dan Berakhlak Mulia",
   heroSubtitle:
-    "Lembaga pendidikan Islam terpadu di bawah naungan Yayasan Lebah Sentolo yang menyelenggarakan jenjang TKQ, SDIT, dan MDTU dengan pembinaan Al-Qur'an Metode Ummi serta penanaman adab islami.",
+    "Rumah Qur'an Temi adalah lembaga pendidikan Islam terpadu di Kedokan Bunder, Indramayu yang menyelenggarakan jenjang TKQ, SDIT, dan MDTU dengan pembinaan Al-Qur'an Metode Ummi serta penanaman adab islami.",
   profileHistory:
-    "Rumah Qur'an Temi lahir dari kepedulian masyarakat dan para pendidik terhadap pentingnya ekosistem pendidikan yang memadukan kecintaan kepada Al-Qur'an, kecerdasan intelektual, dan keluhuran akhlak sejak usia dini. Berawal dari majelis pengajaran Al-Qur'an anak-anak di lingkungan Sentolo, lembaga ini terus berkembang secara terstruktur dengan kurikulum terpadu untuk melayani pendidikan usia dini hingga dasar.",
+    "Rumah Qur'an Temi lahir dari kepedulian masyarakat dan para pendidik di Kedokan Bunder terhadap pentingnya ekosistem pendidikan yang memadukan kecintaan kepada Al-Qur'an, kecerdasan intelektual, dan keluhuran akhlak sejak usia dini. Berawal dari majelis pengajaran Al-Qur'an anak-anak di Kedokan Bunder, Indramayu, lembaga ini terus berkembang secara terstruktur dengan kurikulum terpadu untuk melayani pendidikan usia dini hingga dasar.",
   profileFoundation:
-    "Yayasan Lebah Sentolo merupakan lembaga sosial, dakwah, dan pendidikan yang berkomitmen melahirkan generasi rabbani yang bermanfaat bagi agama, keluarga, dan masyarakat—sebagaimana filosofi lebah yang senantiasa menghasilkan kebaikan dan menjaga kemurnian lingkungan.",
+    "Yayasan Lebah Sentolo merupakan yayasan sosial, dakwah, dan pendidikan yang berkedudukan di Yogyakarta serta menaungi penyelenggaraan pendidikan Rumah Qur'an Temi di Kedokan Bunder, Indramayu dalam melahirkan generasi rabbani yang bermanfaat bagi agama, keluarga, dan masyarakat.",
   profileIdentity:
     "Rumah Qur'an Temi menyelenggarakan tiga jenjang pendidikan berkesinambungan—TKQ (Taman Kanak-Kanak Al-Qur'an), SDIT (Sekolah Dasar Islam Terpadu), dan MDTU (Madrasah Diniyah Takmiliyah Ula)—dengan lingkungan belajar yang bersih, nyaman, aman, dan berlandaskan Al-Qur'an serta Sunnah.",
   profileGoals:
@@ -28,7 +28,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   profileCulture:
     "Setiap hari di Rumah Qur'an Temi diawali dengan sapaan salam, doa pagi, tadarus/tahsin bersama, pembiasaan adab kepada guru dan teman, shalat berjamaah, serta pembelajaran aktif yang menyenangkan dan penuh keteladanan.",
   vision:
-    "Menjadi pusat pendidikan Qur'ani yang unggul dalam membentuk generasi beriman, berilmu, cerdas, mandiri, dan berakhlakul karimah di bawah naungan Yayasan Lebah Sentolo.",
+    "Menjadi pusat pendidikan Qur'ani yang unggul dalam membentuk generasi beriman, berilmu, cerdas, mandiri, dan berakhlakul karimah di Rumah Qur'an Temi.",
   missions: [
     "Menyelenggarakan pembelajaran Al-Qur'an yang tartil, sistematis, dan menyenangkan menggunakan Metode Ummi.",
     "Menanamkan akidah yang lurus, pembiasaan ibadah harian, serta adab islami dalam kehidupan sehari-hari peserta didik.",
@@ -191,7 +191,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     {
       id: 'adv-6',
       title: 'Lingkungan Pendidikan yang Islami',
-      description: 'Suasana belajar yang bersih, kondusif, aman, dan saling menghargai di bawah naungan Yayasan Lebah Sentolo.',
+      description: 'Suasana belajar Rumah Qur’an Temi yang bersih, kondusif, aman, dan saling menghargai.',
       iconKey: 'shield-check'
     },
     {
@@ -249,10 +249,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   ],
   whatsappNumber: '6281234567890',
   email: 'ppdb@rumahqurantemi.or.id',
-  address: 'Sentolo, Kabupaten Kulon Progo, Daerah Istimewa Yogyakarta',
+  address: 'Jl. Raya Barat RT 003 / RW 001, Desa Kedokan Bunder, Kec. Kedokan Bunder, Kab. Indramayu, Jawa Barat',
   mapsUrl: 'https://maps.app.goo.gl/SW6wYaMDUKDSvrFC8',
-  mapLat: -7.8548,
-  mapLng: 110.2198,
+  mapLat: -6.5007919,
+  mapLng: 108.4257959,
   instagramUrl: 'https://instagram.com/rumahqurantemi',
   facebookUrl: 'https://facebook.com/rumahqurantemi',
   youtubeUrl: 'https://youtube.com/@rumahqurantemi'

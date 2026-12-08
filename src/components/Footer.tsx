@@ -36,7 +36,7 @@ export function Footer({ onNavigate, settings }: FooterProps) {
               </div>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Pusat pendidikan Qur'ani terpadu untuk jenjang TKQ, SDIT, dan MDTU yang memadukan pembelajaran Al-Qur'an Metode Ummi, akademik bermutu, dan pembentukan akhlak mulia.
+              Rumah Qur'an Temi di Kedokan Bunder, Indramayu adalah pusat pendidikan Qur'ani terpadu untuk jenjang TKQ, SDIT, dan MDTU yang memadukan pembelajaran Al-Qur'an Metode Ummi, akademik bermutu, dan pembentukan akhlak mulia.
             </p>
             <div className="flex items-center gap-4 pt-1 text-xs font-medium">
               {settings.instagramUrl && (

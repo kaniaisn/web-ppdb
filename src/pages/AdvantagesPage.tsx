@@ -13,7 +13,7 @@ export function AdvantagesPage({ settings, onNavigate }: AdvantagesPageProps) {
       <section className="bg-slate-50/70 border-b border-slate-200/80 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-teal-700 tracking-wide mb-2">
-            Keunggulan Lembaga · {settings.foundationName}
+            Keunggulan Lembaga · {settings.institutionName}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4 max-w-3xl" style={{ textWrap: 'balance' }}>
             Pilar Keunggulan Pendidikan di {settings.institutionName}
